@@ -1,40 +1,90 @@
-let allProjects = [];
+let allProjects = []
 
+// create 
 function createProject(name){
+   let newProject = {
+        name , 
+        tickites : []
+   };
 
-    // initial state
-    let newPoject = {
-        name : name,
-        tickets : []
-    }
-
-    allProjects.push(newPoject);
+   allProjects.push(newProject);
 }
 
-function validateName(name){
+// validate input 
+function validateInput(input){
     // TODO
 }
+
 // dom
-let patentProjects = document.querySelector(".projects");
-let projectInput = document.querySelector(".project-name-input");
-let createProjectBtn = document.querySelector(".add-project");
+
+let projectList = document.querySelector(".projects");
+let projectNameInput = document.querySelector(".project-name");
+let createProjectBtn = document.querySelector(".create-project");
+
+// create a project node 
 
 function createProjectNode(name){
     let projectNode = document.createElement("li");
-
     projectNode.innerText = name;
-
     return projectNode;
 }
 
-function addProjectInDom(name) {
+// render projects
+function renderProjects(name){
     let projectNode = createProjectNode(name);
-    patentProjects.appendChild(projectNode);
-
+    projectList.appendChild(projectNode);
 }
 
-createProjectBtn.addEventListener("click" , () => {
-    let projectName = projectInput.value;
+createProjectBtn.addEventListener('click' , () => {
+    let projectName = projectNameInput.value;
     createProject(projectName);
-    addProjectInDom(projectName);
+
+    console.log(allProjects);
+
+    renderProjects(projectName)
 })
+
+let createTicketModalFlag = false;
+
+let createTicketModal = document.querySelector(".create-ticket-modal");
+let closeModalBtn = document.querySelector(".close-modal-btn");
+let openModalBtn = document.querySelector(".open-modal-btn")
+
+
+openModalBtn.addEventListener("click" , () => {
+    console.log("button clicked");
+    console.log(createTicketModal.classList);
+
+    createTicketModal.classList.remove("close-modal");
+
+    console.log(createTicketModal.classList);
+})
+
+closeModalBtn.addEventListener("click" , () => {
+    console.log("button clicked");
+    console.log(createTicketModal.classList);
+
+    createTicketModal.classList.add("close-modal");
+
+    console.log(createTicketModal.classList);
+})
+
+
+let ticketInfo = document.querySelector(".ticket-input-form");
+let createTicketBtn = document.querySelector(".create-ticket");
+
+
+ticketInfo.addEventListener("submit" , (e) => {
+    e.preventDefault();
+    const formData = new FormData(ticketInfo);
+    // console.log(formData);
+    const ticketData = Object.fromEntries(formData);
+    console.log(ticketData);
+});
+
+// createTicketBtn.addEventListener("click" , () => {
+//     console.log("button clicked")
+//     console.log(ticketInfo);
+//     const formData = new FormData(ticketInfo);
+//     console.log(formData);
+// })

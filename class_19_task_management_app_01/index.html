@@ -6,103 +6,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Management App</title>
     <link rel="stylesheet" href="./style.css" />
-
-    <style>
-        .create-ticket-modal {
-            background-color: cornsilk;
-            height: 300px;
-            width: 400px;
-            position: absolute;
-            left: 40%;
-            top: 30%;
-            z-index: 1;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-around;
-        }
-
-        .ticket-input-form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            justify-content: space-around;
-        }
-
-        .close-modal {
-            display: none;
-        }
-
-        .priority {
-            height: 25px;
-            width: 25px;
-            border-radius: 50%;
-        }
-
-        .high {
-            appearance: none;
-            accent-color: red;
-            background-color: red;
-            box-shadow: inset 0 0 0 3px white;
-        }
-
-        .medium {
-            appearance: none;
-            accent-color: yellow;
-            background-color: yellow;
-            box-shadow: inset 0 0 0 3px white;
-        }
-
-        .low {
-            appearance: none;
-            accent-color: blue;
-            background-color: blue;
-            box-shadow: inset 0 0 0 3px white;
-        }
-    </style>
 </head>
 
 <body>
-
-    <sidebar class="sidebar">
-        <ul class="projects">
-            <!-- Projects are been displayed over here -->
-        </ul>
-
-        <input class="project-name" type="text" placeholder="give the project name" />
-
-        <button class="create-project">create project</button>
-
-    </sidebar>
-
-    <div class="create-ticket-modal close-modal">
-        <button class="close-modal-btn">
-            close
-        </button>
-
-        <form class="ticket-input-form">
-            <label for="title">
-                title : <input type="text" name="title" />
-            </label>
-            <label for="description">
-                description : <textarea name="description" id=""></textarea>
-            </label>
-            <label for="priority" name="priority">
-                priority
-                <input class="priority high" type="radio" name="priority" value="high" />
-                <input class="priority medium" type="radio" name="priority" value="medium" />
-                <input class="priority low" type="radio" name="priority" value="low" />
-            </label>
-            <button class="create-ticket">create ticket</button>
-        </form>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">T</div>
+                <div>
+                    <h2>Task Manager</h2><small>Project workspace</small>
+                </div>
+            </div>
+            <h3 class="section-label">YOUR PROJECTS</h3>
+            <ul class="projects"></ul>
+            <div class="project-form">
+                <input class="project-name" type="text" placeholder="Enter project name" aria-label="Project name" />
+                <button class="create-project primary-btn" type="button">+ Create project</button>
+            </div>
+        </aside>
+        <main class="workspace">
+            <div class="topbar">
+                <div>
+                    <p class="breadcrumb">Projects / Workspace</p>
+                    <h1 class="active-project-name">Select a project</h1>
+                    <p class="ticket-count">No active project</p>
+                </div>
+                <button class="open-modal-btn primary-btn" type="button" disabled>+ Create ticket</button>
+            </div>
+            <section class="panel">
+                <h2>Tickets</h2>
+                <p class="empty-state">Create or select a project to view its tickets.</p>
+                <div class="tickets"></div>
+            </section>
+        </main>
     </div>
-
-    <button class="open-modal-btn">
-        create ticket
-    </button>
-
+    <div class="create-ticket-modal close-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+        <div class="modal-content">
+            <div class="modal-heading">
+                <h2 id="modal-heading">Create ticket</h2>
+                <button class="close-modal-btn secondary-btn" type="button" aria-label="Close modal">×</button>
+            </div>
+            <form class="ticket-input-form">
+                <label for="title">Title</label>
+                <input id="title" type="text" name="title" placeholder="Enter ticket title" required />
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Describe the task"
+                    required></textarea>
+                <fieldset>
+                    <legend>Priority</legend>
+                    <div class="priority-options">
+                        <label class="priority-option"><input class="priority high" type="radio" name="priority"
+                                value="high" /><span>High</span></label>
+                        <label class="priority-option"><input class="priority medium" type="radio" name="priority"
+                                value="medium" checked /><span>Medium</span></label>
+                        <label class="priority-option"><input class="priority low" type="radio" name="priority"
+                                value="low" /><span>Low</span></label>
+                    </div>
+                </fieldset>
+                <button class="create-ticket primary-btn" type="submit">Create ticket</button>
+            </form>
+        </div>
+    </div>
     <script src="./script.js"></script>
-
 </body>
 
 </html>

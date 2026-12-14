@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            border: 1px solid red;
+            padding: 10px;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: lightblue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="box">Box 1</div>
+        <div class="box">Box 2</div>
+        <div class="box">Box 3</div>
+        <div class="box">Box 4</div>
+        <div class="box">Box 5</div>
+    </div>
+
+    <button id="addBox">Add Box</button>
+
+    <script>
+        const container = document.querySelector('.container');
+        const addBoxButton = document.getElementById('addBox');
+        const boxes = document.querySelectorAll('.box');
+
+        // console.log(boxes);
+
+        // boxes.forEach(box => {
+        //     box.addEventListener('click', () => {
+        //         console.log(`Clicked on ${box.textContent}`);
+        //         box.style.backgroundColor = box.style.backgroundColor === 'lightblue' ? 'lightgreen' : 'lightblue';
+        //     });
+        // });
+
+        addBoxButton.addEventListener('click', () => {
+            const newBox = document.createElement('div');
+            newBox.classList.add('box');
+            newBox.textContent = `Box ${container.children.length + 1}`;
+            // newBox.addEventListener('click', () => {
+            //     console.log(`Clicked on ${newBox.textContent}`);
+            //     newBox.style.backgroundColor = newBox.style.backgroundColor === 'lightblue' ? 'lightgreen' : 'lightblue';
+            // });
+            container.appendChild(newBox);
+        });
+
+        container.addEventListener('click', (event) => {
+           
+            console.log(`Clicked on ${event.target.textContent}`);
+            event.target.style.backgroundColor = event.target.style.backgroundColor === 'lightblue' ? 'lightgreen' : 'lightblue';
+
+        }); 
+    </script>
+</body>
+
+</html>

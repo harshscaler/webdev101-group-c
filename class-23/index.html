@@ -46,15 +46,19 @@
 
         grandParent.addEventListener("click", () => {
             console.log("grand parent clicked");
-        } , true)
+            event.stopPropagation();
+        } , false)
 
         parent.addEventListener("click", () => {
             console.log("parent clicked");
-        }, true )
+            event.stopPropagation();
+        }, false)
 
-        child.addEventListener("click", () => {
+        child.addEventListener("click", (event) => {
+            console.log(event);
+            event.stopPropagation();
             console.log("child clicked");
-        }, true)
+        }, false)
     </script>
 </body>
 

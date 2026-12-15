@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Blocking JavaScript</title>
+</head>
+<body>
+
+    <h1>Blocking JavaScript Demo</h1>
+
+    <button id="heavy-task">Start Heavy Task</button>
+
+    <button id="normal-task">Click Me</button>
+
+    <input type="text" placeholder="Try typing here">
+
+    <script>
+        const heavyTask = document.querySelector("#heavy-task");
+        const normalTask = document.querySelector("#normal-task");
+
+        heavyTask.addEventListener("click", function () {
+
+            const startTime = Date.now();
+
+            while (Date.now() - startTime < 5000) {
+                // Simulating heavy computation
+                console.log("Working...");
+                // console.log("Time elapsed: " + (Date.now() - startTime) + "ms");
+            }
+
+            console.log("Heavy task completed");
+        });
+
+        normalTask.addEventListener("click", function () {
+            console.log("Button clicked");
+        });
+    </script>
+
+</body>
+</html>

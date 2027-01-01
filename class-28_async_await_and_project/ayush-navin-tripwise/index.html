@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <main class="app">
+        <h1>Weather App</h1>
+
+        <p class="subtitle">
+            Search for a city to see its current weather and forecast.
+        </p>
+
+        <form id="search-form" class="search-form">
+            <label for="city-input">Enter city name</label>
+
+            <div class="search-row">
+                <input id="city-input" type="text" placeholder="For example, Bengaluru" required />
+
+                <button id="search-button" type="submit">
+                    Search
+                </button>
+            </div>
+        </form>
+
+        <p id="status" class="status" role="status"></p>
+
+        <section id="weather-section" class="weather-section" hidden>
+            <div class="location-header">
+                <div>
+                    <p class="label">Weather in</p>
+                    <h2 id="location-name"></h2>
+                </div>
+
+                <span id="current-icon" class="weather-icon"></span>
+            </div>
+
+            <div class="current-weather-card">
+                <p id="current-temperature" class="temperature"></p>
+                <p id="current-condition" class="condition"></p>
+
+                <div class="weather-details">
+                    <div class="detail-box">
+                        <span>Feels like</span>
+                        <strong id="feels-like"></strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>Humidity</span>
+                        <strong id="humidity"></strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>Wind</span>
+                        <strong id="wind-speed"></strong>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Five-Day Forecast</h3>
+
+            <div id="forecast-grid" class="forecast-grid"></div>
+
+            <p class="attribution">
+                Weather data provided by Open-Meteo.
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>

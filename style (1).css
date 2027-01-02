@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f2f4f7; color: #222; }
+body.dark { background: #16181d; color: #eee; }
+
+header {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 10px 16px; background: #1f5fa8; color: white;
+}
+header h1 { margin: 0; font-size: 22px; }
+
+.layout { display: flex; }
+nav { display: flex; flex-direction: column; gap: 6px; padding: 12px; width: 160px; }
+nav button.active { background: #1f5fa8; color: white; }
+main { flex: 1; padding: 12px; min-width: 0; }
+
+input, select, textarea, button {
+  font: inherit; padding: 7px 10px; border: 1px solid #aaa; border-radius: 4px;
+}
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: 0.6; }
+
+.box, .card, dialog { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 12px; }
+.box, .card { margin-bottom: 12px; overflow-wrap: break-word; }
+.dark .box, .dark .card, .dark dialog { background: #23262e; border-color: #444; color: #eee; }
+
+.row { display: flex; gap: 8px; overflow-x: auto; }
+.row .card { min-width: 140px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.card.rain { border-top: 4px solid #3b82f6; }
+.card.clear { border-top: 4px solid #f59e0b; }
+.card.cloud { border-top: 4px solid #9ca3af; }
+
+.loading { padding: 20px; background: #ddd; color: #333; border-radius: 6px; }
+.error { color: #d32f2f; }
+.credit { font-size: 13px; opacity: 0.7; }
+progress { width: 100%; }
+
+dialog { width: min(420px, 92vw); }
+dialog label { display: block; margin-bottom: 8px; }
+dialog label input, dialog label select, dialog label textarea { display: block; width: 100%; }
+
+#toast {
+  position: fixed; bottom: 20px; right: 20px;
+  background: #222; color: white; padding: 10px 16px; border-radius: 4px;
+}
+
+/* Mobile screens: menu goes on top, cards stack */
+@media (max-width: 700px) {
+  header { position: static; }
+  .layout { flex-direction: column; }
+  nav { flex-direction: row; flex-wrap: wrap; width: 100%; }
+  .two { grid-template-columns: 1fr; }
+}

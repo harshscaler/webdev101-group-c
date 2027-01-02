@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripWise - Smart Travel Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>TripWise</h1>
+    <form id="searchForm">
+      <input id="searchInput" type="text" placeholder="Search a city" aria-label="Search a city">
+      <button>Search</button>
+    </form>
+    <span id="selectedName">No destination selected</span>
+    <button data-view="trips">Saved Trips</button>
+    <button data-view="compare">Compare</button>
+    <button id="refreshBtn">Refresh</button>
+    <button id="themeBtn">Theme</button>
+    <span id="loader" hidden>Loading...</span>
+  </header>
+
+  <div class="layout">
+    <nav>
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button id="navSearch">Search</button>
+      <button data-view="trips">Saved Trips</button>
+      <button data-view="compare">Compare</button>
+      <button data-view="itinerary">Itinerary</button>
+      <button data-view="settings">Settings</button>
+    </nav>
+
+    <main>
+      <!-- Dashboard view -->
+      <section id="dashboard" class="view">
+        <div id="searchResults"></div>
+        <div id="overview" class="box"></div>
+        <div id="weather" class="box"></div>
+        <div id="forecast" class="row"></div>
+
+        <div class="box">
+          <h2>Currency Converter</h2>
+          <form id="currencyForm" novalidate>
+            <input id="amount" type="number" value="1000" aria-label="Amount">
+            <select id="fromCurrency" aria-label="From currency"></select>
+            <select id="toCurrency" aria-label="To currency"></select>
+            <button id="convertBtn">Convert</button>
+          </form>
+          <div id="currencyResult"><p>Enter an amount and press Convert.</p></div>
+        </div>
+
+        <div id="summary" class="box"></div>
+      </section>
+
+      <!-- Itinerary view -->
+      <section id="itinerary" class="view" hidden>
+        <div id="budget" class="box"></div>
+        <div class="box">
+          <button data-action="add-activity">+ Add Activity</button>
+          <label>Date <input id="filterDate" type="date"></label>
+          <label>Category <select id="filterCategory"></select></label>
+          <button data-action="clear-filters">Clear filters</button>
+        </div>
+        <div id="activities"></div>
+      </section>
+
+      <!-- Saved trips view -->
+      <section id="trips" class="view" hidden>
+        <button data-action="new-trip">+ New Trip</button>
+        <div id="tripList"></div>
+        <h2>Favourite Destinations</h2>
+        <div id="favourites"></div>
+      </section>
+
+      <!-- Compare view -->
+      <section id="compare" class="view" hidden>
+        <form id="compareForm" class="box">
+          <input id="city1" placeholder="First city" aria-label="First city">
+          <input id="city2" placeholder="Second city" aria-label="Second city">
+          <button>Compare</button>
+        </form>
+        <div class="two">
+          <div id="compare0" class="box"><p>Enter the first city.</p></div>
+          <div id="compare1" class="box"><p>Enter the second city.</p></div>
+        </div>
+      </section>
+
+      <!-- Settings view -->
+      <section id="settings" class="view" hidden>
+        <div class="box">
+          <h2>Settings</h2>
+          <button data-action="toggle-theme">Switch light / dark</button>
+          <button data-action="clear-data">Delete all saved data</button>
+        </div>
+      </section>
+
+      <p class="credit">Weather and city data: Open-Meteo. Exchange rates: Frankfurter.</p>
+    </main>
+  </div>
+
+  <!-- Popup form for a trip -->
+  <dialog id="tripModal">
+    <form id="tripForm" novalidate>
+      <h2>Trip</h2>
+      <label>Trip name <input name="name"></label>
+      <label>Start date <input name="start" type="date"></label>
+      <label>End date <input name="end" type="date"></label>
+      <label>Total budget (INR) <input name="budget" type="number"></label>
+      <label>Notes <textarea name="notes"></textarea></label>
+      <p class="error" id="tripError"></p>
+      <button>Save</button>
+      <button type="button" data-action="close-modal">Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- Popup form for an activity -->
+  <dialog id="activityModal">
+    <form id="activityForm" novalidate>
+      <h2>Activity</h2>
+      <label>Title <input name="title"></label>
+      <label>Date <input name="date" type="date"></label>
+      <label>Start time <input name="start" type="time"></label>
+      <label>End time <input name="end" type="time"></label>
+      <label>Location <input name="location"></label>
+      <label>Category <select name="category" id="activityCategory"></select></label>
+      <label>Estimated cost (INR) <input name="cost" type="number" value="0"></label>
+      <label>Notes <textarea name="notes"></textarea></label>
+      <p class="error" id="activityError"></p>
+      <button>Save</button>
+      <button type="button" data-action="close-modal">Cancel</button>
+    </form>
+  </dialog>
+
+  <div id="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
